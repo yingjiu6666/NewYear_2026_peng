@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给老彭的温暖2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 基础温馨风格设定 --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+            background: #fef9e7; /* 柔和的奶油色 */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: all 0.8s ease-in-out;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 按钮样式 */
+        .cute-btn {
+            background: #ffab91;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 171, 145, 0.4);
+            transition: transform 0.2s, background 0.2s;
+            font-weight: bold;
+        }
+        .cute-btn:hover {
+            background: #ff8a65;
+            transform: translateY(-3px);
+        }
+        .cute-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- 第一幕 --- */
+        #scene-1 {
+            z-index: 3;
+            background: linear-gradient(to bottom, #fff1eb 0%, #ace0f9 100%);
+            color: #5d4037;
+        }
+
+        .book-cover {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 3px dashed #ffccbc;
+        }
+        
+        .intro-bear {
+            width: 140px;
+            height: 140px;
+            object-fit: cover; /* 既然是jpg，用cover裁剪一下更好看 */
+            border-radius: 50%; /* 把jpg切成圆形，显得更可爱 */
+            border: 4px solid #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- 第二幕 --- */
+        #scene-2 {
+            background-color: #fff3e0;
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .polaroid-frame {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: all 0.5s ease;
+        }
+
+        #slideshow-img {
+            max-width: 85vw;
+            max-height: 60vh;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide-text {
+            margin-top: 15px;
+            color: #8d6e63;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* --- 第三幕 --- */
+        #scene-3 {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .gift-box-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(253, 160, 133, 0.3);
+            max-width: 90%;
+            width: 400px;
+            animation: popUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .main-bear {
+            width: 150px;
+            height: 150px;
+            object-fit: cover; 
+            border-radius: 50%; /* 同样切圆角 */
+            border: 4px solid #fff;
+            margin-bottom: 20px;
+        }
+
+        h1 { color: #ef5350; margin: 10px 0; }
+        
+        .cozy-message {
+            color: #6d4c41;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        #gift-result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d81b60;
+            min-height: 30px;
+            font-size: 1.2rem;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="scene-1" class="container">
+        <div class="book-cover">
+            <img src="bear_welcome.jpg" alt="Cute Bear" class="intro-bear" onerror="alert('图片 bear_welcome.jpg 没找到！')">
+            <h2>Hey 老彭！</h2>
+            <p style="color: #8d6e63; margin: 20px 0;">2025这本厚厚的回忆录<br>就要翻到最后一页啦。</p >
+            <button class="cute-btn" onclick="startJourney()">合上 2025，出发！</button>
+        </div>
+    </div>
+
+    <div id="scene-2" class="container">
+        <div class="polaroid-frame" id="photo-frame">
+            <img id="slideshow-img" src="" alt="Memory">
+        </div>
+        <div class="slide-text">✨ 温暖的瞬间 ✨</div>
+    </div>
+
+    <div id="scene-3" class="container">
+        <div class="gift-box-container">
+            <img id="final-bear" src="bear_welcome.jpg" alt="Celebration Bear" class="main-bear">
+            
+            <h1>2026 新年快乐！</h1>
+            
+            <div class="cozy-message">
+                致老彭：<br>
+                新的一年，希望你,可以偶尔犯傻，但永远开心快乐健康。<br>
+                不用立太大的Flag，<strong>吃好睡好，烦恼少少</strong>，我们就继续这样没心没肺地快乐下去吧！
+            </div>
+
+            <button id="gift-btn" class="cute-btn" onclick="openGift()">🎁 拆开老彭的新年礼物盒</button>
+            <div id="gift-result"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- 修改点：这里已经全部改成你的文件名了 ---
+        const photos = [
+            '1.jpg', 
+            '2.jpg', 
+            '3.jpg', 
+            '4.jpg', 
+            '5.jpg'
+        ];
+
+        const gifts = [
+            "获得技能：怎么吃都不胖 (做梦版)",
+            "获得道具：全年好运加持卡 ✨",
+            "获得称号：还是那个最靓的仔",
+            "获得特权：和我吃大餐我买单 (一次)",
+            "获得祝福：成绩和钱包都越来越鼓！"
+        ];
+
+        // --- 逻辑区域 ---
+        const scene1 = document.getElementById('scene-1');
+        const scene2 = document.getElementById('scene-2');
+        const scene3 = document.getElementById('scene-3');
+        const imgEl = document.getElementById('slideshow-img');
+        const frameEl = document.getElementById('photo-frame');
+
+        function startJourney() {
+            scene1.style.opacity = 0;
+            scene1.style.pointerEvents = 'none';
+            setTimeout(() => {
+                scene2.style.opacity = 1;
+                playSlideshow();
+            }, 800);
+        }
+
+        function playSlideshow() {
+            let count = 0;
+            const totalSlides = photos.length * 2; // 循环播放两轮
+
+            showNextPhoto(); // 先播第一张
+
+            const interval = setInterval(() => {
+                count++;
+                if (count >= totalSlides) {
+                    clearInterval(interval);
+                    enter2026();
+                } else {
+                    showNextPhoto();
+                }
+            }, 2000); 
+        }
+
+        function showNextPhoto() {
+            imgEl.style.opacity = 0.5;
+            frameEl.style.transform = `rotate(${Math.random() * 6 - 3}deg) scale(0.98)`;
+
+            setTimeout(() => {
+                const randomPhoto = photos[Math.floor(Math.random() * photos.length)];
+                imgEl.src = randomPhoto;
+                imgEl.style.opacity = 1;
+                frameEl.style.transform = `rotate(${Math.random() * 6 - 3}deg) scale(1)`;
+            }, 500); 
+        }
+
+        function enter2026() {
+            scene2.style.opacity = 0;
+            setTimeout(() => {
+                scene3.style.opacity = 1;
+                scene3.style.pointerEvents = 'auto';
+            }, 800);
+        }
+
+        let giftOpened = false;
+        function openGift() {
+            if(giftOpened) return; 
+
+            const resultDiv = document.getElementById('gift-result');
+            const giftBtn = document.getElementById('gift-btn');
+            const finalBearImg = document.getElementById('final-bear');
+
+            giftBtn.innerHTML = "正在打开...";
+            giftBtn.style.background = "#ddd";
+
+            setTimeout(() => {
+                const randomGift = gifts[Math.floor(Math.random() * gifts.length)];
+                resultDiv.innerHTML = `🎉 ${randomGift}`;
+                giftBtn.style.display = 'none'; 
+                giftOpened = true;
+                
+                // 修改点：点击后切换成 bear_gift.jpg
+                finalBearImg.src = "bear_gift.jpg"; 
+            }, 800);
+        }
+    </script>
+</body>
+</html>
